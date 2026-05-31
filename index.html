@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WA Link Pro — Crea enlaces de WhatsApp en segundos</title>
+  <meta name="description" content="WA Link Pro convierte números telefónicos en enlaces directos de WhatsApp con mensajes personalizados. Ideal para ventas, soporte y campañas digitales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       RESET & BASE STYLES
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green-whatsapp: #25D366;
+      --green-dark: #128C7E;
+      --green-light: #DCF8C6;
+      --green-glow: #075E54;
+      --blue-dark: #0a1628;
+      --blue-medium: #1a2744;
+      --blue-light: #2a3f6e;
+      --orange-accent: #FF6B35;
+      --orange-hover: #e55a28;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--gray-800);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================
+       HEADER / NAVIGATION
+       ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--blue-dark);
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--green-dark), var(--blue-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green-whatsapp);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-main);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      color: white;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.45);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--gray-800);
+      border: 2px solid var(--gray-200);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green-whatsapp);
+      color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
+      color: white;
+      box-shadow: 0 4px 16px rgba(255,107,53,0.35);
+    }
+
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,107,53,0.45);
+    }
+
+    .btn-dark {
+      background: var(--blue-dark);
+      color: white;
+      box-shadow: 0 4px 16px rgba(10,22,40,0.3);
+    }
+
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(10,22,40,0.4);
+      background: var(--blue-medium);
+    }
+
+    .btn-lg {
+      padding: 16px 36px;
+      font-size: 1.05rem;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      width: 24px;
+      height: 2.5px;
+      background: var(--gray-800);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,211,102,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(10,22,40,0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(18,140,126,0.1));
+      color: var(--green-dark);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(37,211,102,0.2);
+    }
+
+    .hero-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green-whatsapp);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--blue-dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .hero-stat h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .hero-stat p {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 0;
+    }
+
+    /* Hero Mockup */
+    .hero-visual {
+      position: relative;
+    }
+
+    .mockup-container {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      padding: 32px;
+      border: 1px solid var(--gray-200);
+      position: relative;
+    }
+
+    .mockup-container::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(37,211,102,0.3), rgba(10,22,40,0.1));
+      z-index: -1;
+      filter: blur(1px);
+    }
+
+    .mockup-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .browser-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .browser-dot.red { background: #ff5f57; }
+    .browser-dot.yellow { background: #ffbd2e; }
+    .browser-dot.green { background: #28ca42; }
+
+    .browser-url {
+      flex: 1;
+      background: var(--gray-50);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      margin-left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .browser-url svg {
+      width: 14px;
+      height: 14px;
+      color: var(--green-whatsapp);
+    }
+
+    .mockup-extension {
+      background: var(--gray-50);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--gray-100);
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mockup-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+
+    .mockup-logo svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .mockup-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--blue-dark);
+    }
+
+    .mockup-subtitle {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+    }
+
+    .mockup-field {
+      margin-bottom: 16px;
+    }
+
+    .mockup-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+
+    .mockup-field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: var(--font-main);
+      color: var(--gray-700);
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    .mockup-field input:focus {
+      outline: none;
+      border-color: var(--green-whatsapp);
+      box-shadow: 0 0 0 3px rgba(37,211,102,0.15);
+    }
+
+    .mockup-generate-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+
+    .mockup-generate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    }
+
+    .mockup-result {
+      margin-top: 16px;
+      background: var(--white);
+      border: 2px solid var(--green-whatsapp);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mockup-result code {
+      font-size: 0.78rem;
+      color: var(--green-dark);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .mockup-copy-btn {
+      padding: 6px 14px;
+      background: var(--green-whatsapp);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-main);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .mockup-copy-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .mockup-floating-badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      animation: float 3s ease-in-out infinite;
+      border: 1px solid var(--gray-100);
+    }
+
+    .mockup-floating-badge.badge-top {
+      top: -15px;
+      right: -10px;
+      color: var(--green-dark);
+    }
+
+    .mockup-floating-badge.badge-bottom {
+      bottom: -15px;
+      left: -10px;
+      color: var(--blue-dark);
+      animation-delay: 1.5s;
+    }
+
+    .badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .badge-icon.green {
+      background: rgba(37,211,102,0.12);
+      color: var(--green-dark);
+    }
+
+    .badge-icon.blue {
+      background: rgba(10,22,40,0.08);
+      color: var(--blue-dark);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ============================================
+       SECTION COMMON STYLES
+       ============================================ */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 60px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--green-whatsapp);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    .bg-gray {
+      background: var(--gray-50);
+    }
+
+    .bg-dark {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    /* ============================================
+       BENEFITS SECTION
+       ============================================ */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      border: 1px solid var(--gray-100);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-whatsapp), var(--green-dark));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-200);
+    }
+
+    .benefit-card:hover::before {
+      opacity: 1;
+    }
+
+    .benefit-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .benefit-icon.green {
+      background: rgba(37,211,102,0.1);
+      color: var(--green-dark);
+    }
+
+    .benefit-icon.blue {
+      background: rgba(10,22,40,0.06);
+      color: var(--blue-dark);
+    }
+
+    .benefit-icon.orange {
+      background: rgba(255,107,53,0.1);
+      color: var(--orange-accent);
+    }
+
+    .benefit-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .benefit-card p {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       HOW IT WORKS SECTION
+       ============================================ */
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .steps-container::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: calc(16.66% + 32px);
+      right: calc(16.66% + 32px);
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-whatsapp), var(--green-dark));
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .step-card {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--green-whatsapp);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-card:hover .step-number {
+      background: linear-gradient(135deg, var(--green-whatsapp), var(--green-dark));
+      color: white;
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       USE CASES SECTION
+       ============================================ */
+    .usecases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .usecase-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--gray-100);
+      transition: var(--transition);
+    }
+
+    .usecase-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .usecase-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .usecase-content {
+      padding: 24px;
+    }
+
+    .usecase-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .usecase-content p {
+      font-size: 0.88rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FEATURED / CTA SECTION
+       ============================================ */
+    .featured-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-medium) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,211,102,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-content h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .featured-content h2 .highlight {
+      color: var(--green-whatsapp);
+    }
+
+    .featured-content p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .featured-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .featured-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+
+    .featured-list li .check-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(37,211,102,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-whatsapp);
+      flex-shrink: 0;
+    }
+
+    .featured-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .featured-img-wrapper {
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .featured-img-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ============================================
+       PRIVACY SECTION
+       ============================================ */
+    .privacy-section {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .privacy-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .privacy-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(37,211,102,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem;
+    }
+
+    .privacy-inner h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+
+    .privacy-inner p {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ============================================
+       SUPPORT SECTION
+       ============================================ */
+    .support-section {
+      padding: 80px 0;
+      background: var(--gray-50);
+    }
+
+    .support-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .support-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(255,107,53,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem;
+    }
+
+    .support-inner h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+
+    .support-inner p {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand .logo-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+
+    .footer-brand-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--green-whatsapp);
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ============================================
+       MODAL / PAGE OVERLAY (Privacy, Terms, Support)
+       ============================================ */
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10,22,40,0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .page-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .page-overlay-content {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 48px;
+      position: relative;
+      box-shadow: var(--shadow-xl);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .page-overlay.active .page-overlay-content {
+      transform: scale(1);
+    }
+
+    .page-overlay-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gray-600);
+      transition: var(--transition);
+    }
+
+    .page-overlay-close:hover {
+      background: var(--gray-200);
+      color: var(--gray-800);
+    }
+
+    .page-overlay-content h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 24px;
+    }
+
+    .page-overlay-content h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 28px 0 12px;
+    }
+
+    .page-overlay-content p,
+    .page-overlay-content li {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .page-overlay-content ul {
+      padding-left: 20px;
+    }
+
+    .page-overlay-content ul li {
+      list-style: disc;
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+       ============================================ */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-content {
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .hero p {
+        max-width: 100%;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .featured-visual {
+        order: -1;
+      }
+
+      .featured-img-wrapper {
+        max-width: 380px;
+      }
+
+      .featured-list {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 1.2rem;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero {
+        padding: 120px 0 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .hero-stat h3 {
+        font-size: 1.4rem;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .steps-container::before {
+        display: none;
+      }
+
+      .usecases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-content h2 {
+        font-size: 1.8rem;
+      }
+
+      .mockup-floating-badge {
+        display: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page-overlay-content {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .btn-lg {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER / NAVIGATION
+       ============================================ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/>
+          </svg>
+        </div>
+        <span>WA Link Pro</span>
+      </a>
+      <nav class="nav">
+        <div class="nav-links" id="navLinks">
+          <a href="#inicio">Inicio</a>
+          <a href="#funciones">Funciones</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#privacidad">Privacidad</a>
+          <a href="#soporte">Soporte</a>
+          <a href="#" class="btn btn-primary" onclick="handleInstall(event)">Instalar extensión</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Extensión gratuita para Chrome
+        </div>
+        <h1>Crea enlaces de <span class="highlight">WhatsApp</span> en segundos</h1>
+        <p>WA Link Pro convierte números telefónicos en enlaces directos de WhatsApp con mensajes personalizados, listos para compartir con clientes, contactos o campañas digitales.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary btn-lg" onclick="handleInstall(event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Instalar extensión
+          </a>
+          <a href="#como-funciona" class="btn btn-secondary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+            Ver cómo funciona
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>10K+</h3>
+            <p>Usuarios activos</p>
+          </div>
+          <div class="hero-stat">
+            <h3>500K+</h3>
+            <p>Enlaces generados</p>
+          </div>
+          <div class="hero-stat">
+            <h3>4.9★</h3>
+            <p>Valoración</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up">
+        <div class="mockup-container">
+          <!-- Floating badges -->
+          <div class="mockup-floating-badge badge-top">
+            <div class="badge-icon green">✓</div>
+            Enlace generado
+          </div>
+          <div class="mockup-floating-badge badge-bottom">
+            <div class="badge-icon blue">⚡</div>
+            Rápido y seguro
+          </div>
+          <!-- Browser bar -->
+          <div class="mockup-browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              chrome-extension://wa-link-pro
+            </div>
+          </div>
+          <!-- Extension UI -->
+          <div class="mockup-extension">
+            <div class="mockup-header">
+              <div class="mockup-logo">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mockup-title">WA Link Pro</div>
+                <div class="mockup-subtitle">Generador de enlaces de WhatsApp</div>
+              </div>
+            </div>
+            <div class="mockup-field">
+              <label>Número de WhatsApp</label>
+              <input type="text" id="mockPhone" placeholder="+502 XXXXXXXX" value="+502 55551234">
+            </div>
+            <div class="mockup-field">
+              <label>Mensaje personalizado</label>
+              <input type="text" id="mockMessage" placeholder="Hola, me interesa..." value="Hola, me gustaría obtener más información">
+            </div>
+            <button class="mockup-generate-btn" onclick="generateLink()">Generar enlace</button>
+            <div class="mockup-result" id="mockResult" style="display:none;">
+              <code id="mockResultUrl"></code>
+              <button class="mockup-copy-btn" onclick="copyMockLink()">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BENEFITS SECTION
+       ============================================ -->
+  <section class="section bg-gray" id="funciones">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">Beneficios</div>
+        <h2 class="section-title">Todo lo que necesitas para comunicarte mejor</h2>
+        <p class="section-desc">WA Link Pro simplifica la creación de enlaces de WhatsApp, ahorrándote tiempo y evitando errores al compartir información con tus clientes.</p>
+      </div>
+      <div class="benefits-grid">
+        <!-- Benefit 1 -->
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </div>
+          <h3>Convierte números a enlaces wa.me</h3>
+          <p>Transforma cualquier número de teléfono en un enlace directo de WhatsApp listo para usar al instante.</p>
+        </div>
+        <!-- Benefit 2 -->
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <line x1="8" y1="8" x2="16" y2="8"/>
+              <line x1="8" y1="12" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h3>Agrega mensajes personalizados</h3>
+          <p>Incluye mensajes predefinidos en tus enlaces para que tus clientes lleguen directamente con el texto correcto.</p>
+        </div>
+        <!-- Benefit 3 -->
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon orange">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Ahorra tiempo en atención al cliente</h3>
+          <p>Elimina pasos innecesarios. Genera enlaces en segundos y enfócate en lo que importa: tus clientes.</p>
+        </div>
+        <!-- Benefit 4 -->
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3>Ideal para ventas, soporte y redes sociales</h3>
+          <p>Perfecto para campañas de marketing, atención al cliente, ventas online y gestión de redes sociales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HOW IT WORKS SECTION
+       ============================================ -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">Cómo funciona</div>
+        <h2 class="section-title">Tres simples pasos para crear tu enlace</h2>
+        <p class="section-desc">No necesitas conocimientos técnicos. WA Link Pro es intuitivo y rápido de usar.</p>
+      </div>
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step-card fade-up">
+          <div class="step-number">📱</div>
+          <h3>Ingresa el número de WhatsApp</h3>
+          <p>Escribe el número de teléfono con código de país. La extensión detecta automáticamente el formato correcto.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="step-card fade-up">
+          <div class="step-number">✏️</div>
+          <h3>Escribe un mensaje personalizado</h3>
+          <p>Agrega un mensaje predeterminado que aparecerá automáticamente cuando el cliente abra WhatsApp.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="step-card fade-up">
+          <div class="step-number">📋</div>
+          <h3>Copia y comparte el enlace</h3>
+          <p>Tu enlace wa.me está listo. Cópialo y compártelo por correo, redes sociales, páginas web o donde lo necesites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       USE CASES SECTION
+       ============================================ -->
+  <section class="section bg-gray" id="beneficios">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">Casos de uso</div>
+        <h2 class="section-title">Una herramienta para cada necesidad</h2>
+        <p class="section-desc">WA Link Pro es utilizado por miles de profesionales en diferentes industrias para mejorar su comunicación.</p>
+      </div>
+      <div class="usecases-grid">
+        <!-- Use case 1 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/1b683c362-6409-46c7-bb8e-df6cf50b9a40.png" alt="Tiendas online" class="usecase-img">
+          <div class="usecase-content">
+            <h3>🛒 Tiendas online</h3>
+            <p>Permite que tus clientes te contacten directamente para consultar productos, realizar pedidos o resolver dudas sobre sus compras.</p>
+          </div>
+        </div>
+        <!-- Use case 2 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/17452ef5d-b97a-9121-b84b-058829cfde66.png" alt="Equipos de ventas" class="usecase-img">
+          <div class="usecase-content">
+            <h3>💼 Equipos de ventas</h3>
+            <p>Facilita el seguimiento de leads y prospectos enviando enlaces personalizados que inician la conversación de manera efectiva.</p>
+          </div>
+        </div>
+        <!-- Use case 3 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/175104094-fa86-4356-a73c-4d5d02ca0442.png" alt="Soporte al cliente" class="usecase-img">
+          <div class="usecase-content">
+            <h3> Soporte al cliente</h3>
+            <p>Reduce tiempos de respuesta creando enlaces con mensajes predefinidos que guían al cliente desde el primer mensaje.</p>
+          </div>
+        </div>
+        <!-- Use case 4 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/1fe188bd8-1c95-452b-9c4c-718d2bcee978.png" alt="Campañas de redes sociales" class="usecase-img">
+          <div class="usecase-content">
+            <h3> Campañas de redes sociales</h3>
+            <p>Integra enlaces de WhatsApp en tus publicaciones, anuncios y biografías para convertir seguidores en clientes potenciales.</p>
+          </div>
+        </div>
+        <!-- Use case 5 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/1a89ea7a8-e562-4385-b49f-2fd31c83020e.png" alt="Emprendedores" class="usecase-img">
+          <div class="usecase-content">
+            <h3>🚀 Emprendedores</h3>
+            <p>Una herramienta esencial para gestionar clientes de manera profesional sin necesidad de plataformas costosas.</p>
+          </div>
+        </div>
+        <!-- Use case 6 -->
+        <div class="usecase-card fade-up">
+          <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/1f5e63309-f878-4cf4-9a9a-cc26f8e3329f.png" alt="Instituciones educativas" class="usecase-img">
+          <div class="usecase-content">
+            <h3> Instituciones educativas</h3>
+            <p>Facilita la comunicación entre docentes, estudiantes y padres de familia con enlaces directos y mensajes organizados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURED / CTA SECTION
+       ============================================ -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-inner">
+        <div class="featured-content fade-up">
+          <h2>Una herramienta simple para <span class="highlight">comunicarte más rápido</span></h2>
+          <p>WA Link Pro ayuda a reducir pasos innecesarios, evita errores al compartir números y facilita que tus clientes lleguen directamente a una conversación de WhatsApp.</p>
+          <ul class="featured-list">
+            <li>
+              <span class="check-icon">✓</span>
+              Generación instantánea de enlaces wa.me
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              Mensajes personalizados con cada enlace
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              Compatible con todos los códigos de país
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              Copia y comparte con un solo clic
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              Sin registro ni datos personales requeridos
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-lg" onclick="handleInstall(event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Instalar extensión gratis
+          </a>
+        </div>
+        <div class="featured-visual fade-up">
+          <div class="featured-img-wrapper">
+            <img src="https://image.qwenlm.ai/public_source/07d7adfa-a90b-43dc-a777-45d6ce492cf2/1b683c362-6409-46c7-bb8e-df6cf50b9a40.png" alt="WhatsApp Link Generator - E-commerce integration">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRIVACY SECTION
+       ============================================ -->
+  <section class="privacy-section" id="privacidad">
+    <div class="container">
+      <div class="privacy-inner fade-up">
+        <div class="privacy-icon">🔒</div>
+        <h2>Privacidad clara y transparente</h2>
+        <p>WA Link Pro no vende información personal. La extensión está diseñada para generar enlaces de WhatsApp desde los datos que el usuario ingresa manualmente. Recomendamos no ingresar información sensible dentro de los mensajes.</p>
+        <a href="#" class="btn btn-dark" onclick="openOverlay('privacyOverlay'); return false;">
+          Ver política de privacidad
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SUPPORT SECTION
+       ============================================ -->
+  <section class="support-section" id="soporte">
+    <div class="container">
+      <div class="support-inner fade-up">
+        <div class="support-icon">💬</div>
+        <h2>¿Necesitas ayuda?</h2>
+        <p>Si tienes dudas, sugerencias o necesitas soporte con la extensión, puedes contactarnos a través de nuestra página de soporte. Estamos aquí para ayudarte.</p>
+        <a href="#" class="btn btn-orange" onclick="openOverlay('supportOverlay'); return false;">
+          Contactar soporte
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="footer-brand-name">WA Link Pro</span>
+        </div>
+        <div class="footer-links">
+          <a href="#" onclick="openOverlay('privacyOverlay'); return false;">Política de privacidad</a>
+          <a href="#" onclick="openOverlay('termsOverlay'); return false;">Términos de uso</a>
+          <a href="#" onclick="openOverlay('supportOverlay'); return false;">Soporte</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 WA Link Pro. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       PRIVACY POLICY OVERLAY
+       ============================================ -->
+  <div class="page-overlay" id="privacyOverlay">
+    <div class="page-overlay-content">
+      <button class="page-overlay-close" onclick="closeOverlay('privacyOverlay')">✕</button>
+      <h2>🔒 Política de Privacidad</h2>
+      <p><strong>Última actualización:</strong> Junio 2026</p>
+
+      <h3>1. Información que recopilamos</h3>
+      <p>WA Link Pro es una extensión de Chrome diseñada para generar enlaces de WhatsApp. La extensión <strong>no recopila, almacena ni transmite</strong> información personal del usuario. Todos los datos ingresados (número de teléfono y mensaje) se procesan localmente en tu navegador.</p>
+
+      <h3>2. Uso de la información</h3>
+      <p>La extensión únicamente utiliza la información que el usuario ingresa manualmente para generar enlaces de WhatsApp en el formato <code>https://wa.me/[número]?text=[mensaje]</code>. Estos datos no son almacenados ni enviados a servidores externos.</p>
+
+      <h3>3. Privacidad de los datos</h3>
+      <p>WA Link Pro <strong>no vende, comparte ni cede</strong> información personal a terceros. La extensión opera completamente en el lado del cliente (tu navegador), lo que significa que tu información permanece bajo tu control en todo momento.</p>
+
+      <h3>4. Cookies y seguimiento</h3>
+      <p>Esta extensión <strong>no utiliza cookies</strong> ni mecanismos de seguimiento. No se recopilan datos analíticos, de navegación o de comportamiento del usuario.</p>
+
+      <h3>5. Recomendaciones de seguridad</h3>
+      <p>Recomendamos a nuestros usuarios <strong>no ingresar información sensible</strong> (como contraseñas, datos bancarios o información médica) dentro de los mensajes personalizados. Los enlaces generados pueden ser compartidos con terceros, por lo que es importante ser consciente del contenido incluido.</p>
+
+      <h3>6. Enlaces externos</h3>
+      <p>La extensión genera enlaces que redirigen a WhatsApp (https://wa.me). No somos responsables de las políticas de privacidad o prácticas de WhatsApp u otros servicios externos.</p>
+
+      <h3>7. Cambios en esta política</h3>
+      <p>Nos reservamos el derecho de actualizar esta política de privacidad en cualquier momento. Las modificaciones entrarán en vigor inmediatamente después de su publicación.</p>
+
+      <h3>8. Contacto</h3>
+      <p>Si tienes preguntas sobre esta política de privacidad, puedes contactarnos a través de nuestra sección de soporte.</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       TERMS OF USE OVERLAY
+       ============================================ -->
+  <div class="page-overlay" id="termsOverlay">
+    <div class="page-overlay-content">
+      <button class="page-overlay-close" onclick="closeOverlay('termsOverlay')"></button>
+      <h2> Términos de Uso</h2>
+      <p><strong>Última actualización:</strong> Junio 2026</p>
+
+      <h3>1. Aceptación de los términos</h3>
+      <p>Al instalar y utilizar WA Link Pro, aceptas estos términos de uso en su totalidad. Si no estás de acuerdo con alguna parte de estos términos, te recomendamos no utilizar la extensión.</p>
+
+      <h3>2. Descripción del servicio</h3>
+      <p>WA Link Pro es una extensión de navegador gratuita que permite a los usuarios convertir números de teléfono en enlaces directos de WhatsApp (https://wa.me) con mensajes personalizados opcionales. La extensión funciona completamente en el navegador del usuario sin requerir conexión a servidores externos.</p>
+
+      <h3>3. Uso permitido</h3>
+      <p>Puedes utilizar WA Link Pro para:</p>
+      <ul>
+        <li>Generar enlaces de WhatsApp para comunicación personal o profesional</li>
+        <li>Crear enlaces con mensajes predefinidos para atención al cliente</li>
+        <li>Compartir enlaces generados en redes sociales, sitios web o correos electrónicos</li>
+        <li>Integrar enlaces en campañas de marketing digital</li>
+      </ul>
+
+      <h3>4. Uso prohibido</h3>
+      <p>No puedes utilizar WA Link Pro para:</p>
+      <ul>
+        <li>Enviar spam o mensajes no solicitados a través de WhatsApp</li>
+        <li>Compartir información fraudulenta, engañosa o ilegal</li>
+        <li>Violare la privacidad de terceros</li>
+        <li>Realizar actividades que infrinjan las leyes locales o internacionales</li>
+        <li>Modificar, distribuir o crear productos derivados de la extensión</li>
+      </ul>
+
+      <h3>5. Propiedad intelectual</h3>
+      <p>WA Link Pro, su diseño, código y marca registrada son propiedad exclusiva de sus creadores. Queda prohibida la reproducción, distribución o modificación no autorizada de cualquier componente de la extensión.</p>
+
+      <h3>6. Limitación de responsabilidad</h3>
+      <p>WA Link Pro se proporciona "tal cual" sin garantías de ningún tipo. No nos hacemos responsables de:</p>
+      <ul>
+        <li>El contenido de los mensajes enviados a través de los enlaces generados</li>
+        <li>El funcionamiento de WhatsApp o sus servicios</li>
+        <li>Cualquier daño directo o indirecto resultante del uso de la extensión</li>
+        <li>La disponibilidad o cambios en los servicios de WhatsApp</li>
+      </ul>
+
+      <h3>7. Modificaciones</h3>
+      <p>Nos reservamos el derecho de modificar estos términos de uso en cualquier momento. El uso continuado de la extensión después de cualquier modificación constituye la aceptación de los nuevos términos.</p>
+
+      <h3>8. Contacto</h3>
+      <p>Para cualquier consulta relacionada con estos términos, puedes contactarnos a través de nuestra sección de soporte.</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       SUPPORT OVERLAY
+       ============================================ -->
+  <div class="page-overlay" id="supportOverlay">
+    <div class="page-overlay-content">
+      <button class="page-overlay-close" onclick="closeOverlay('supportOverlay')">✕</button>
+      <h2>💬 Centro de Soporte</h2>
+      <p>Estamos aquí para ayudarte. Si tienes dudas, sugerencias o necesitas asistencia con WA Link Pro, no dudes en contactarnos.</p>
+
+      <h3>Preguntas frecuentes</h3>
+
+      <h3>¿WA Link Pro es gratuito?</h3>
+      <p>Sí, WA Link Pro es completamente gratuito. No tiene costos ocultos, suscripciones ni funciones premium bloqueadas.</p>
+
+      <h3>¿Qué navegadores son compatibles?</h3>
+      <p>Actualmente, WA Link Pro está disponible exclusivamente como extensión de Google Chrome y otros navegadores basados en Chromium (Edge, Opera, etc.).</p>
+
+      <h3>¿Necesito crear una cuenta?</h3>
+      <p>No. WA Link Pro no requiere registro, inicio de sesión ni cuenta de usuario. Solo instala la extensión y comienza a generar enlaces.</p>
+
+      <h3>¿Mis datos están seguros?</h3>
+      <p>Absolutamente. La extensión procesa toda la información localmente en tu navegador. No enviamos ni almacenamos datos en servidores externos.</p>
+
+      <h3>¿Puedo usar WA Link Pro para fines comerciales?</h3>
+      <p>Sí, WA Link Pro es ideal para negocios, emprendedores y equipos de atención al cliente. Puedes generar enlaces para tus clientes sin ninguna restricción.</p>
+
+      <h3>¿Cómo reporto un problema?</h3>
+      <p>Si encuentras algún error o problema con la extensión, puedes enviarnos un correo electrónico a <strong>soporte@walinkpro.com</strong> o dejarnos un mensaje en nuestra página de la Chrome Web Store.</p>
+
+      <h3>Contacto directo</h3>
+      <p> Email: <strong>soporte@walinkpro.com</strong></p>
+      <p>🕐 Horario de atención: Lunes a Viernes, 9:00 AM - 6:00 PM (hora local)</p>
+      <p>⏱️ Tiempo de respuesta: Generalmente en menos de 24 horas</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    // ============================================
+    // HEADER SCROLL EFFECT
+    // ============================================
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 20) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ============================================
+    // MOBILE MENU TOGGLE
+    // ============================================
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const menuToggle = document.getElementById('menuToggle');
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('active');
+    }
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#navLinks a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        const navLinks = document.getElementById('navLinks');
+        const menuToggle = document.getElementById('menuToggle');
+        navLinks.classList.remove('active');
+        menuToggle.classList.remove('active');
+      });
+    });
+
+    // ============================================
+    // MOCKUP: GENERATE LINK FUNCTION
+    // ============================================
+    function generateLink() {
+      var phoneInput = document.getElementById('mockPhone');
+      var messageInput = document.getElementById('mockMessage');
+      var resultDiv = document.getElementById('mockResult');
+      var resultUrl = document.getElementById('mockResultUrl');
+
+      var phone = phoneInput.value.replace(/\s/g, '').replace('+', '');
+      var message = messageInput.value.trim();
+
+      if (!phone) {
+        phoneInput.style.borderColor = '#ff4444';
+        phoneInput.setAttribute('placeholder', 'Ingresa un número');
+        setTimeout(function() {
+          phoneInput.style.borderColor = '';
+          phoneInput.setAttribute('placeholder', '+502 XXXXXXXX');
+        }, 2000);
+        return;
+      }
+
+      var url = 'https://wa.me/' + phone;
+      if (message) {
+        url += '?text=' + encodeURIComponent(message);
+      }
+
+      resultUrl.textContent = url;
+      resultDiv.style.display = 'flex';
+
+      // Add a small animation
+      resultDiv.style.opacity = '0';
+      resultDiv.style.transform = 'translateY(10px)';
+      setTimeout(function() {
+        resultDiv.style.transition = 'all 0.3s ease';
+        resultDiv.style.opacity = '1';
+        resultDiv.style.transform = 'translateY(0)';
+      }, 50);
+    }
+
+    // ============================================
+    // COPY MOCK LINK
+    // ============================================
+    function copyMockLink() {
+      var urlText = document.getElementById('mockResultUrl').textContent;
+      navigator.clipboard.writeText(urlText).then(function() {
+        var copyBtn = document.querySelector('.mockup-copy-btn');
+        var originalText = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copiado';
+        copyBtn.style.background = '#128C7E';
+        setTimeout(function() {
+          copyBtn.textContent = originalText;
+          copyBtn.style.background = '';
+        }, 2000);
+      }).catch(function() {
+        // Fallback for older browsers
+        var textArea = document.createElement('textarea');
+        textArea.value = urlText;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        var copyBtn = document.querySelector('.mockup-copy-btn');
+        var originalText = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copiado';
+        setTimeout(function() {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      });
+    }
+
+    // ============================================
+    // INSTALL BUTTON HANDLER
+    // ============================================
+    function handleInstall(e) {
+      e.preventDefault();
+      // Replace '#' with actual Chrome Web Store URL
+      alert('¡Gracias por tu interés! Redirigiendo a la Chrome Web Store...');
+      // window.location.href = 'https://chrome.google.com/webstore/detail/wa-link-pro/...';
+    }
+
+    // ============================================
+    // MODAL / OVERLAY FUNCTIONS
+    // ============================================
+    function openOverlay(overlayId) {
+      var overlay = document.getElementById(overlayId);
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOverlay(overlayId) {
+      var overlay = document.getElementById(overlayId);
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close overlay when clicking outside content
+    document.querySelectorAll('.page-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Close overlay with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.page-overlay.active').forEach(function(overlay) {
+          overlay.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ============================================
+    // SCROLL ANIMATIONS (Intersection Observer)
+    // ============================================
+    var fadeElements = document.querySelectorAll('.fade-up');
+
+    var observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1
+    };
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    fadeElements.forEach(function(el) {
+      observer.observe(el);
+    });
+
+    // ============================================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href === '#') return;
+        var target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          var headerHeight = header.offsetHeight;
+          var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ============================================
+    // KEYBOARD SUPPORT FOR MOCKUP BUTTONS
+    // ============================================
+    document.getElementById('mockMessage').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        generateLink();
+      }
+    });
+
+    document.getElementById('mockPhone').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        generateLink();
+      }
+    });
+  </script>
+</body>
+</html>
+
